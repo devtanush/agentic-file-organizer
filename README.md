@@ -14,49 +14,49 @@ An AI-powered file organizer that runs in your system tray. Select any folder an
 ## Project Structure
 ```
 agentic-file-organizer/
-  app.py              # System tray entry point
-  main.py             # CLI entry point
-  agent_state.py      # Shared state definition
+  app.py                  # System tray entry point
+  main.py                 # CLI entry point
+  agent_state.py          # Shared state definition
   nodes/
-    list_directory.py # Recursively scans target folder
-    organizer.py      # LLM plan generation
-    executor.py       # Moves files, saves manifest
-    confirm.py        # CLI confirmation step
-    undo.py           # Rollback from manifest
+    list_directory.py     # Recursively scans target folder
+    organizer.py          # LLM plan generation
+    executor.py           # Moves files, saves manifest
+    confirm.py            # CLI confirmation step
+    undo.py               # Rollback from manifest
   utils/
-    llm_client.py     # OpenAI-compatible client
-    progress.py       # CLI progress bar
+    llm_client.py         # OpenAI-compatible client
+    progress.py           # CLI progress bar
 ```
 
 ## Setup
 
 1. Clone the repo
 ```bash
-   git clone https://github.com/yourusername/agentic-file-organizer.git
-   cd agentic-file-organizer
+git clone https://github.com/yourusername/agentic-file-organizer.git
+cd agentic-file-organizer
 ```
 
 2. Install dependencies
 ```bash
-   pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
 3. Configure your API key
 ```bash
-   cp config.example.json config.json
-   # Edit config.json with your API key and base URL
+cp config.example.json config.json
+# Edit config.json with your API key and base URL
 ```
 
 4. Run
 ```bash
-   # System tray app
-   python app.py
+# System tray app
+python app.py
 
-   # CLI
-   python main.py
+# CLI
+python main.py
 
-   # Undo last organization
-   python main.py undo
+# Undo last organization
+python main.py undo
 ```
 
 ## Building the exe
@@ -74,14 +74,15 @@ The exe will be in `dist/`. Place `config.json` next to it.
 3. LLM returns a JSON plan (folders to create + files to move)
 4. Coverage check ensures every file is assigned
 5. User confirms, files are moved, manifest is saved for undo
-```
 
----
-
-**4. Create `requirements.txt`**
+## Requirements
 ```
 openai
 pystray
 keyboard
 pillow
 pyinstaller
+```
+---
+
+<sub>Built by [@tanushbuilds](https://github.com/tanushbuilds) · 14 year old developer</sub>
