@@ -1,0 +1,5 @@
+{
+    "api_key": "your-api-key-here",
+    "base_url": "your-base-url-here",
+    "model": "gemma-3-27b-it"
+}
